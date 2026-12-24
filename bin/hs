@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+SVC="${HS_SERVICE:-00072421-2395-4df5-b723-7c89cb960631}"
+case "${1:-fresh}" in
+  watch) while true; do clear; date -u; "$0" fresh; sleep 30; done ;;
+  *) exec clickhousectl cloud clickhouse query --org a5b44645-5e33-492b-91a4-44f7e0f20f91 --clickhouse "$SVC" --queries-file "$HOME/hillstreet/sql/${1:-fresh}.sql" --format PrettyCompact ;;
+esac
